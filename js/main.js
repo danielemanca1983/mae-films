@@ -18,12 +18,12 @@
      ------------------------------------------------------------
      id ......... the YouTube ID (the part after "v=" or "youtu.be/")
      title ...... shown on the card and in the player
-     cat ........ "Shorts" | "Documentaries" | "Trailers" | "Online content"
+     cat ........ "Documentaries" | "Shorts" | "Trailers" | "Online content"
      year ....... optional
      roles ...... credit line
      client ..... optional, shown as "for ..." in the credit line
      blurb ...... optional; leave "" to show none
-     featured ... true puts it first as the large lead card
+     featured ... true puts it first within its category
      mature ..... true adds the "Contains mature themes" tag
      thumb ...... optional; "hqdefault" for a video that has no large thumbnail
      date ....... optional upload date "2021-06-30" (helps Google's video results)
@@ -38,6 +38,12 @@
        )).then(lines => console.log(lines.join("\n")));
      ============================================================ */
   const WORKS = [
+    // DOCUMENTARIES
+    { id:"2_eX2rK1Tt0", title:"Song of Many Tongues", cat:"Documentaries", roles:"Editor", thumb:"hqdefault",
+      blurb:"Cut from 8 hours of behind-the-scenes footage of the Grand Union Orchestra’s anniversary event; a love letter to Tony, its conductor and leader of 40 years." },
+    { id:"H-8UIDlapWY", title:"Who Cares?", cat:"Documentaries", year:"2022", roles:"Director · Videographer · Editor",
+      blurb:"A documentary on Goldsmiths, University of London after years of restructuring and strikes: how people cared for each other while care in universities was being reduced." },
+
     // SHORTS
     { id:"GI3UKxSDj0I", title:"Prapastie", cat:"Shorts", year:"2021", roles:"Videographer · Director · Writer · Editor",
       blurb:"Made for a short film competition asking “Where do we go from here?”, a response to how the pandemic changed our lives and who we have become.", featured:true },
@@ -45,12 +51,6 @@
       blurb:"The culmination of the project “That Evil Cunt”: interviews, photos and film exploring four people’s relationship to their sexuality, born from an essay of the same name." },
     { id:"XH2qRTDVZ64", title:"The Principles of the Honourable Harvest", cat:"Shorts", roles:"Director · Videographer · Editor",
       blurb:"The first short film she ever edited: building an edible garden and tending it by the principles in Robin Wall Kimmerer’s Braiding Sweetgrass." },
-
-    // DOCUMENTARIES
-    { id:"2_eX2rK1Tt0", title:"Song of Many Tongues", cat:"Documentaries", roles:"Editor", thumb:"hqdefault",
-      blurb:"Cut from 8 hours of behind-the-scenes footage of the Grand Union Orchestra’s anniversary event; a love letter to Tony, its conductor and leader of 40 years." },
-    { id:"H-8UIDlapWY", title:"Who Cares?", cat:"Documentaries", year:"2022", roles:"Director · Videographer · Editor",
-      blurb:"A documentary on Goldsmiths, University of London after years of restructuring and strikes: how people cared for each other while care in universities was being reduced." },
 
     // TRAILERS
     { id:"uDjAal-GgDA", title:"The Poetry Brothel London", cat:"Trailers", year:"July 2022", roles:"Videographer · Editor", blurb:"" },
@@ -70,8 +70,8 @@
     { id:"ZDeGF5ML2UM", title:"Beat Perfectionism: Tools to Silence Your Inner Critic", cat:"Online content", client:"Make Time Count", roles:"Editor", blurb:"" },
   ];
 
-  const CATEGORIES = ["All", "Shorts", "Documentaries", "Trailers", "Online content"];
-  const LARGE_CATS = ["Shorts", "Documentaries"]; // shown as large editorial cards with the blurb
+  const CATEGORIES = ["All", "Documentaries", "Shorts", "Trailers", "Online content"];
+  const LARGE_CATS = ["Documentaries", "Shorts"]; // large editorial cards with the blurb, shown in this order
 
   /* ============================================================
      Nothing below here needs editing
@@ -162,8 +162,10 @@
     const large = list.filter((w) => LARGE_CATS.includes(w.cat));
     const compact = list.filter((w) => !LARGE_CATS.includes(w.cat));
 
-    // Featured film leads; a film with mature themes is never the first card.
-    large.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    // Categories in LARGE_CATS order (documentaries, then shorts), featured film first within each.
+    // A film with mature themes is never the first card.
+    large.sort((a, b) =>
+      (LARGE_CATS.indexOf(a.cat) - LARGE_CATS.indexOf(b.cat)) || ((b.featured ? 1 : 0) - (a.featured ? 1 : 0)));
     if (large.length > 1 && large[0].mature) {
       const swap = large.findIndex((w) => !w.mature);
       if (swap > 0) large.unshift(large.splice(swap, 1)[0]);
