@@ -5,7 +5,8 @@ A block (Full Site Editing) theme that turns the static one-page site in this re
 ## Install
 
 1. Zip the `mae-films` folder (the zip must contain the folder itself).
-2. In wp-admin go to **Appearance > Themes > Add New > Upload Theme**, upload the zip and activate it.
+2. Install and activate the free **Advanced Custom Fields** plugin (Plugins > Add New).
+3. In wp-admin go to **Appearance > Themes > Add New > Upload Theme**, upload the zip and activate it.
 
 On first activation the theme:
 
@@ -19,7 +20,7 @@ Nothing runs again on later activations.
 
 **Text and images on the page.** Go to **Pages > Home > Edit**. Click any heading, paragraph or button and type. To change the hero picture, click the big image at the top and use **Replace**. To add your portrait, click the "Portrait to come" image and choose **Replace**.
 
-**Adding a film.** Go to **Videos > Add new video**:
+**Adding a film.** The video fields use the free **Advanced Custom Fields** (ACF) plugin; the field group ships with the theme in `mae-films/acf-json/`, so there is nothing to set up. (Without ACF the theme shows a built-in box with the same fields.) Go to **Videos > Add new video**:
 
 1. Type the film title.
 2. Paste the YouTube or Vimeo link, or upload an .mp4 file.
@@ -48,7 +49,7 @@ mae-films/
 │   ├── video-gallery/   dynamic block: filters, film grid, pop-up player
 │   └── contact-form/    dynamic block: form + REST handler (inc/contact.php)
 ├── inc/
-│   ├── videos.php       "Videos" post type, fields, categories, first-run import
+│   ├── videos.php       "Videos" post type, categories, ACF wiring + fallback box, first-run import
 │   ├── contact.php      POST /wp-json/mae-films/v1/contact, sends with wp_mail()
 │   ├── head.php         favicon, meta description, Open Graph, Person schema
 │   └── setup.php        supports, assets, block registration, block styles

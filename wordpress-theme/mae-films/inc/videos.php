@@ -5,6 +5,9 @@
  * Mae adds a film with Videos > Add New: title, a YouTube or Vimeo link
  * (or an uploaded video file), a category and a short description.
  *
+ * The fields are an ACF (free) field group stored in acf-json/. Without ACF the
+ * theme shows a built-in box with the same fields, so the site never breaks.
+ *
  * @package mae-films
  */
 
@@ -259,12 +262,42 @@ function mae_films_categories() {
 }
 
 /* ---------------------------------------------------------------
- * Edit screen
+ * ACF: field group lives in the theme's acf-json folder
+ * ------------------------------------------------------------- */
+
+/**
+ * True when ACF (free or Pro) is active and handles the Video details fields.
+ */
+function mae_films_uses_acf() {
+	return function_exists( 'acf_add_local_field_group' );
+}
+
+add_filter(
+	'acf/settings/load_json',
+	function ( $paths ) {
+		$paths[] = get_template_directory() . '/acf-json';
+		return $paths;
+	}
+);
+
+// Field group edits made in Custom Fields are saved back into the theme.
+add_filter(
+	'acf/settings/save_json/key=group_mae_video_details',
+	function () {
+		return get_template_directory() . '/acf-json';
+	}
+);
+
+/* ---------------------------------------------------------------
+ * Edit screen without ACF (fallback)
  * ------------------------------------------------------------- */
 
 add_action(
 	'add_meta_boxes_' . MAE_FILMS_CPT,
 	function () {
+		if ( mae_films_uses_acf() ) {
+			return;
+		}
 		add_meta_box( 'mae-video-details', __( 'Video details', 'mae-films' ), 'mae_films_render_meta_box', MAE_FILMS_CPT, 'normal', 'high' );
 	}
 );
@@ -273,7 +306,7 @@ add_action(
 	'admin_enqueue_scripts',
 	function ( $hook ) {
 		$screen = get_current_screen();
-		if ( ! $screen || MAE_FILMS_CPT !== $screen->post_type || ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		if ( mae_films_uses_acf() || ! $screen || MAE_FILMS_CPT !== $screen->post_type || ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
 			return;
 		}
 		wp_enqueue_media();
@@ -382,20 +415,42 @@ add_action(
 		if ( ! empty( $_POST['mae_video_type'] ) ) {
 			wp_set_object_terms( $post_id, array( absint( $_POST['mae_video_type'] ) ), MAE_FILMS_TAX );
 		}
+	}
+);
 
-		// Vimeo has no fixed thumbnail address, so ask its oEmbed endpoint once and keep the answer.
-		delete_post_meta( $post_id, '_mae_vimeo_thumb' );
-		$parsed = mae_films_parse_video_url( $url );
-		if ( $parsed && 'vimeo' === $parsed['provider'] ) {
-			$response = wp_remote_get( 'https://vimeo.com/api/oembed.json?width=1280&url=' . rawurlencode( $url ), array( 'timeout' => 8 ) );
-			if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
-				$data = json_decode( wp_remote_retrieve_body( $response ), true );
-				if ( ! empty( $data['thumbnail_url'] ) ) {
-					update_post_meta( $post_id, '_mae_vimeo_thumb', esc_url_raw( $data['thumbnail_url'] ) );
-				}
-			}
+/**
+ * Vimeo has no fixed thumbnail address, so ask its oEmbed endpoint once per save
+ * and keep the answer. Runs after either form (ACF or built-in) has saved.
+ *
+ * @param int $post_id Video post ID.
+ */
+function mae_films_refresh_vimeo_thumb( $post_id ) {
+	if ( MAE_FILMS_CPT !== get_post_type( $post_id ) || wp_is_post_revision( $post_id ) ) {
+		return;
+	}
+	$url    = (string) get_post_meta( $post_id, 'mae_video_url', true );
+	$parsed = mae_films_parse_video_url( $url );
+	delete_post_meta( $post_id, '_mae_vimeo_thumb' );
+	if ( ! $parsed || 'vimeo' !== $parsed['provider'] ) {
+		return;
+	}
+	$response = wp_remote_get( 'https://vimeo.com/api/oembed.json?width=1280&url=' . rawurlencode( $url ), array( 'timeout' => 8 ) );
+	if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
+		$data = json_decode( wp_remote_retrieve_body( $response ), true );
+		if ( ! empty( $data['thumbnail_url'] ) ) {
+			update_post_meta( $post_id, '_mae_vimeo_thumb', esc_url_raw( $data['thumbnail_url'] ) );
 		}
 	}
+}
+add_action( 'acf/save_post', 'mae_films_refresh_vimeo_thumb', 20 );
+add_action(
+	'save_post_' . MAE_FILMS_CPT,
+	function ( $post_id ) {
+		if ( ! mae_films_uses_acf() ) {
+			mae_films_refresh_vimeo_thumb( $post_id );
+		}
+	},
+	20
 );
 
 /**
@@ -580,6 +635,7 @@ add_action(
 				if ( isset( $ids[ $v['cat'] ] ) ) {
 					wp_set_object_terms( $post_id, array( $ids[ $v['cat'] ] ), MAE_FILMS_TAX );
 				}
+				mae_films_link_acf_keys( $post_id );
 			}
 		}
 		// The one-page layout lives in a normal page, so Mae edits it from Pages > Home.
@@ -603,5 +659,53 @@ add_action(
 		}
 
 		update_option( 'mae_films_seeded', 1, false );
+	}
+);
+
+/* ---------------------------------------------------------------
+ * ACF field references for videos saved without ACF
+ * ------------------------------------------------------------- */
+
+/**
+ * Adds ACF's hidden "_name => field_key" references, so values saved before ACF
+ * (or by the first-run import) are recognised as ACF fields.
+ *
+ * @param int $post_id Video post ID.
+ */
+function mae_films_link_acf_keys( $post_id ) {
+	$names = array( 'mae_video_url', 'mae_video_file', 'mae_video_type', 'mae_roles', 'mae_year', 'mae_client', 'mae_blurb', 'mae_featured', 'mae_mature' );
+	foreach ( $names as $name ) {
+		update_post_meta( $post_id, '_' . $name, 'field_' . $name );
+	}
+	$terms = wp_get_object_terms( $post_id, MAE_FILMS_TAX, array( 'fields' => 'ids' ) );
+	if ( ! is_wp_error( $terms ) && $terms ) {
+		update_post_meta( $post_id, 'mae_video_type', (int) $terms[0] );
+	}
+	foreach ( array( 'mae_featured', 'mae_mature' ) as $flag ) {
+		update_post_meta( $post_id, $flag, get_post_meta( $post_id, $flag, true ) ? 1 : 0 );
+	}
+}
+
+/**
+ * Once ACF is active, link every existing video to the field group (runs once).
+ */
+add_action(
+	'admin_init',
+	function () {
+		if ( ! mae_films_uses_acf() || get_option( 'mae_films_acf_linked' ) ) {
+			return;
+		}
+		$ids = get_posts(
+			array(
+				'post_type'      => MAE_FILMS_CPT,
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+		foreach ( $ids as $id ) {
+			mae_films_link_acf_keys( $id );
+		}
+		update_option( 'mae_films_acf_linked', 1, false );
 	}
 );
