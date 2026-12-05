@@ -100,3 +100,25 @@ add_action(
 		register_block_pattern_category( 'mae-films', array( 'label' => __( 'Mae Films', 'mae-films' ) ) );
 	}
 );
+
+/**
+ * Portrait in the About section: an Image block that starts empty, so the editor
+ * shows its Upload / Media Library buttons. Until a photo is chosen, visitors see
+ * the "Portrait to come" frame instead of an empty box.
+ */
+add_filter(
+	'render_block_core/image',
+	function ( $content, $block ) {
+		$classes = (string) ( $block['attrs']['className'] ?? '' );
+		if ( ! preg_match( '/(^|\s)portrait(\s|$)/', $classes ) || ! empty( $block['attrs']['url'] ) || ! empty( $block['attrs']['id'] ) ) {
+			return $content;
+		}
+		return sprintf(
+			'<figure class="wp-block-image %1$s"><img src="%2$s" alt="" width="800" height="1000" loading="lazy" decoding="async"></figure>',
+			esc_attr( $classes ),
+			esc_url( get_theme_file_uri( 'assets/images/portrait-placeholder.svg' ) )
+		);
+	},
+	10,
+	2
+);

@@ -9,7 +9,6 @@
  * @package mae-films
  */
 
-$mae_portrait = esc_url( get_theme_file_uri( 'assets/images/portrait-placeholder.svg' ) );
 ?>
 <!-- wp:cover {"url":"https://img.youtube.com/vi/XH2qRTDVZ64/maxresdefault.jpg","dimRatio":0,"minHeight":100,"minHeightUnit":"vh","contentPosition":"bottom left","isDark":true,"tagName":"section","className":"hero","layout":{"type":"default"}} -->
 <section class="wp-block-cover has-custom-content-position is-position-bottom-left hero" style="min-height:100vh"><img class="wp-block-cover__image-background" alt="" src="https://img.youtube.com/vi/XH2qRTDVZ64/maxresdefault.jpg" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:group {"className":"container hero__content","layout":{"type":"default"}} -->
@@ -66,7 +65,7 @@ $mae_portrait = esc_url( get_theme_file_uri( 'assets/images/portrait-placeholder
 <!-- wp:group {"tagName":"section","anchor":"about","className":"section section--oat","layout":{"type":"default"}} -->
 <section id="about" class="wp-block-group section section--oat"><!-- wp:group {"className":"container about__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group container about__grid"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"portrait reveal"} -->
-<figure class="wp-block-image size-full portrait reveal"><img src="<?php echo $mae_portrait; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?>" alt="Portrait of Mae"/></figure>
+<figure class="wp-block-image size-full portrait reveal"><img alt=""/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
