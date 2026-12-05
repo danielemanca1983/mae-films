@@ -335,3 +335,6 @@ main :where(p, li, dd) a:not(.wp-element-button):not(.scroll-link):hover { color
 .js body:not(.block-editor-iframe__body) .hero__title:not(.is-split) { opacity: 0; animation: mae-show 0s 2s forwards; }
 @keyframes mae-show { to { opacity: 1; } }
 .page-main .lead { margin-top: 1.5rem; }
+
+/* Player controls are typewriter but not uppercase (overrides .mono) */
+.modal .modal__close, .modal .modal__arrow, .modal .modal__yt { font-size: .875rem; letter-spacing: .02em; text-transform: none; }
