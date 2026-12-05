@@ -1,0 +1,102 @@
+<?php
+/**
+ * Theme supports, assets, blocks and block styles.
+ *
+ * @package mae-films
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'after_setup_theme',
+	function () {
+		add_theme_support( 'wp-block-styles' );
+		add_theme_support( 'editor-styles' );
+		add_theme_support( 'post-thumbnails' );
+		add_theme_support( 'responsive-embeds' );
+		add_editor_style( 'assets/css/theme.css' );
+	}
+);
+
+/**
+ * Front-end stylesheet and the small global script (header, menu, reveals).
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'mae-films', get_theme_file_uri( 'assets/css/theme.css' ), array(), MAE_FILMS_VERSION );
+		wp_enqueue_script(
+			'mae-films',
+			get_theme_file_uri( 'assets/js/theme.js' ),
+			array(),
+			MAE_FILMS_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+);
+
+/**
+ * Adds the "js" class before first paint so reveal animations don't flash.
+ */
+add_action(
+	'wp_head',
+	function () {
+		echo "<script>document.documentElement.classList.add('js');</script>\n";
+	},
+	1
+);
+
+/**
+ * Custom blocks: video gallery and contact form.
+ */
+add_action(
+	'init',
+	function () {
+		register_block_type( get_template_directory() . '/blocks/video-gallery' );
+		register_block_type( get_template_directory() . '/blocks/contact-form' );
+	}
+);
+
+/**
+ * Button styles Mae can pick in the editor: ochre fill or outline.
+ */
+add_action(
+	'init',
+	function () {
+		register_block_style(
+			'core/button',
+			array(
+				'name'       => 'primary',
+				'label'      => __( 'Ochre', 'mae-films' ),
+				'is_default' => true,
+			)
+		);
+		register_block_style(
+			'core/button',
+			array(
+				'name'  => 'ghost',
+				'label' => __( 'Outline', 'mae-films' ),
+			)
+		);
+		register_block_style(
+			'core/separator',
+			array(
+				'name'  => 'sprockets',
+				'label' => __( 'Film sprockets', 'mae-films' ),
+			)
+		);
+	}
+);
+
+/**
+ * Pattern category for the theme's sections.
+ */
+add_action(
+	'init',
+	function () {
+		register_block_pattern_category( 'mae-films', array( 'label' => __( 'Mae Films', 'mae-films' ) ) );
+	}
+);

@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mae-films/video-gallery",
+	"title": "Video gallery",
+	"category": "media",
+	"icon": "video-alt3",
+	"description": "The film grid with category filters and a pop-up player. Films come from Videos in the dashboard.",
+	"keywords": [ "films", "videos", "portfolio", "youtube" ],
+	"textdomain": "mae-films",
+	"attributes": {
+		"allLabel": { "type": "string", "default": "All" },
+		"dividerLabel": { "type": "string", "default": "Trailers and online content" }
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"anchor": false,
+		"align": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mae-films/contact-form",
+	"title": "Contact form",
+	"category": "widgets",
+	"icon": "email",
+	"description": "Name, email, project type and message. Messages are emailed to the address set in the block settings.",
+	"keywords": [ "contact", "form", "email" ],
+	"textdomain": "mae-films",
+	"attributes": {
+		"recipient": { "type": "string", "default": "" },
+		"projectTypes": { "type": "string", "default": "Short film\nDocumentary\nTrailer or promo\nOnline content\nEditing only\nSomething else" },
+		"buttonLabel": { "type": "string", "default": "Send message" },
+		"thanksHeading": { "type": "string", "default": "Thank you" },
+		"thanksText": { "type": "string", "default": "Your message is on its way. I will reply as soon as I can." }
+	},
+	"supports": { "html": false, "reusable": false },
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}
