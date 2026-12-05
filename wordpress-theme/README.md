@@ -18,7 +18,7 @@ Nothing runs again on later activations.
 
 ## For Mae: everyday editing
 
-**Text and images on the page.** Go to **Pages > Home > Edit**. Click any heading, paragraph or button and type. To change the hero picture, click the big image at the top and use **Replace**. To add your portrait, click the "Portrait to come" image and choose **Replace**.
+**Text and images on the page.** Go to **Pages > Home > Edit**. Click any heading, paragraph or button and type. To change the hero picture, click the big image at the top and use **Replace**. To add your portrait, click the empty picture box in the About section and choose **Upload** or **Media Library** (visitors see a "Portrait to come" frame until then).
 
 **Adding a film.** The video fields use the free **Advanced Custom Fields** (ACF) plugin; the field group ships with the theme in `mae-films/acf-json/`, so there is nothing to set up. (Without ACF the theme shows a built-in box with the same fields.) Go to **Videos > Add new video**:
 
