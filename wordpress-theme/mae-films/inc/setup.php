@@ -21,15 +21,27 @@ add_action(
 /**
  * Front-end stylesheet and the small global script (header, menu, reveals).
  */
+/**
+ * Asset version: theme version plus the file's modified time, so a deploy
+ * always busts browser and host caches.
+ *
+ * @param string $file Path relative to the theme folder.
+ * @return string
+ */
+function mae_films_asset_version( $file ) {
+	$path = get_theme_file_path( $file );
+	return MAE_FILMS_VERSION . ( file_exists( $path ) ? '.' . filemtime( $path ) : '' );
+}
+
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'mae-films', get_theme_file_uri( 'assets/css/theme.css' ), array(), MAE_FILMS_VERSION );
+		wp_enqueue_style( 'mae-films', get_theme_file_uri( 'assets/css/theme.css' ), array(), mae_films_asset_version( 'assets/css/theme.css' ) );
 		wp_enqueue_script(
 			'mae-films',
 			get_theme_file_uri( 'assets/js/theme.js' ),
 			array(),
-			MAE_FILMS_VERSION,
+			mae_films_asset_version( 'assets/js/theme.js' ),
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',
