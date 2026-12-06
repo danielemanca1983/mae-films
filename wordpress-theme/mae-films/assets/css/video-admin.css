@@ -1,0 +1,9 @@
+.mae-fields { display: grid; gap: 14px; padding: 6px 0; }
+.mae-field { margin: 0; }
+.mae-field label, .mae-label { display: block; font-weight: 600; margin-bottom: 4px; }
+.mae-field .description { display: block; margin-top: 4px; }
+.mae-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.mae-file-name { display: inline-block; margin-right: 8px; color: #50575e; }
+.mae-remove { margin-left: 8px; color: #b32d2e; }
+.mae-checks label { font-weight: 400; display: block; margin: 4px 0; }
+#mae_video_type { min-width: 220px; }

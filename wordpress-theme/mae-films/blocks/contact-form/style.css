@@ -1,0 +1,32 @@
+/* Contact form block */
+
+.form { display: grid; gap: 1.5rem; }
+.form__row { display: grid; gap: 1.5rem; }
+@media (min-width: 560px) { .form__row { grid-template-columns: 1fr 1fr; } }
+.field label { display: block; margin-bottom: .5rem; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 3rem; padding: .75rem 1rem;
+  background: rgba(244, 238, 225, .07); color: var(--paper);
+  border: 1px solid rgba(244, 238, 225, .6); border-radius: var(--radius);
+  font-family: var(--body); font-size: 1rem; line-height: 1.5;
+  outline: 2px solid transparent; outline-offset: -1px;
+  transition: border-color .3s, background-color .3s, outline-color .3s;
+}
+.field textarea { min-height: 9rem; resize: vertical; }
+.field select { appearance: none; -webkit-appearance: none; padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F4EEE1' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center; background-size: .75rem;
+}
+.field select option { color: var(--ink); background: var(--paper); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--paper); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline-color: var(--ochre-soft); background-color: rgba(244, 238, 225, .12); }
+.field [aria-invalid="true"] { border-color: var(--ochre-soft); border-width: 2px; outline-offset: -2px; }
+.field__error { display: block; margin-top: .4rem; font-size: .9375rem; font-weight: 600; }
+.field__error:empty { display: none; }
+.form__hp { position: absolute; left: -9999px; }
+.form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.form__status { font-size: 1rem; }
+.form__status:empty { display: none; }
+.form__done { border: 1px solid var(--rule-light); padding: clamp(1.75rem, 4vw, 3rem); border-radius: var(--radius); }
+.form__done h3 { font-family: var(--serif); font-weight: 500; font-style: italic; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; margin-bottom: .75rem; }
+

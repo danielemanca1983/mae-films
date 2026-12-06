@@ -1,0 +1,106 @@
+{
+    "key": "group_mae_video_details",
+    "title": "Video details",
+    "fields": [
+        {
+            "key": "field_mae_video_url",
+            "label": "YouTube or Vimeo link",
+            "name": "mae_video_url",
+            "type": "url",
+            "instructions": "Paste the address of the video page. The thumbnail is taken from YouTube automatically.",
+            "required": 0,
+            "placeholder": "https://www.youtube.com/watch?v=..."
+        },
+        {
+            "key": "field_mae_video_file",
+            "label": "Or upload a video file",
+            "name": "mae_video_file",
+            "type": "file",
+            "instructions": "Use this instead of a link for an .mp4 file. Keep files small (under about 100 MB) and set a cover image on the right, as uploaded files have no automatic thumbnail.",
+            "required": 0,
+            "return_format": "id",
+            "library": "all",
+            "mime_types": "mp4,m4v,mov,webm"
+        },
+        {
+            "key": "field_mae_video_type",
+            "label": "Category",
+            "name": "mae_video_type",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 1,
+            "taxonomy": "mae_video_type",
+            "field_type": "select",
+            "allow_null": 0,
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 0
+        },
+        {
+            "key": "field_mae_roles",
+            "label": "Your roles",
+            "name": "mae_roles",
+            "type": "text",
+            "placeholder": "Director · Videographer · Editor",
+            "wrapper": { "width": "40" }
+        },
+        {
+            "key": "field_mae_year",
+            "label": "Year (optional)",
+            "name": "mae_year",
+            "type": "text",
+            "placeholder": "2025",
+            "wrapper": { "width": "20" }
+        },
+        {
+            "key": "field_mae_client",
+            "label": "Made for (optional)",
+            "name": "mae_client",
+            "type": "text",
+            "placeholder": "Client or project name",
+            "wrapper": { "width": "40" }
+        },
+        {
+            "key": "field_mae_blurb",
+            "label": "Short description (optional)",
+            "name": "mae_blurb",
+            "type": "textarea",
+            "instructions": "One or two sentences. Shown on the large cards and in the player.",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_mae_featured",
+            "label": "Show first in its category",
+            "name": "mae_featured",
+            "type": "true_false",
+            "ui": 1,
+            "wrapper": { "width": "50" }
+        },
+        {
+            "key": "field_mae_mature",
+            "label": "Add a \"Contains mature themes\" note",
+            "name": "mae_mature",
+            "type": "true_false",
+            "ui": 1,
+            "wrapper": { "width": "50" }
+        }
+    ],
+    "location": [
+        [
+            { "param": "post_type", "operator": "==", "value": "mae_video" }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Fields for one film in the Mae Films gallery. Stored in the theme (acf-json).",
+    "show_in_rest": 0,
+    "modified": 1796486400
+}
