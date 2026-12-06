@@ -33,7 +33,7 @@ New films show first in their category. To reorder, change **Order** in the righ
 
 **Header and footer.** **Appearance > Editor > Patterns > Header / Footer**.
 
-**Contact form.** Click the form on the Home page and set **Send messages to** in the right-hand panel. If left empty, messages go to the site admin email.
+**Contact form.** The live site uses **Fluent Forms** (free plugin). Edit the fields, the thank-you message and where messages are emailed in **Fluent Forms > All Forms > Mae Films contact** (Editor tab for fields, Settings & Integrations > Email Notifications for the recipient). Submissions are also saved under **Fluent Forms > Entries**. The theme styles any Fluent form placed in the Contact section to match the design. The theme's own `mae-films/contact-form` block remains as a fallback if Fluent Forms is ever removed.
 
 **Colours and fonts.** **Appearance > Editor > Styles**. The sage, ochre and cream palette and the three fonts (Cormorant Garamond, Lora, Courier Prime) are self-hosted in the theme.
 
